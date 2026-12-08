@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { get } from 'node:http';
 import { startPreview } from '../src/preview.mjs';
 
 test('preview is idle on load; cross-origin requests cannot mint sessions', async () => {
@@ -20,7 +21,13 @@ test('preview is idle on load; cross-origin requests cannot mint sessions', asyn
     assert.deepEqual(await response.json(), { token: 'short-lived', session_id: 's1' });
     assert.deepEqual(calls, [['post', '/sessions', { body: { agent_id: 'agt_test' } }]]);
     assert.equal(response.headers.get('cache-control'), 'no-store');
-    const wrongHost = await fetch(preview.url, { headers: { Host: 'evil.test' } });
-    assert.equal(wrongHost.status, 403);
+    // Modern fetch rewrites Host; use HTTP directly to send the hostile header.
+    const wrongHostStatus = await new Promise((resolve, reject) => {
+      get(preview.url, { headers: { Host: 'evil.test' } }, response => {
+        response.resume();
+        resolve(response.statusCode);
+      }).on('error', reject);
+    });
+    assert.equal(wrongHostStatus, 403);
   } finally { await preview.close(); }
 });
