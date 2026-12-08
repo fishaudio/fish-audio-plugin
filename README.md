@@ -8,6 +8,19 @@ The Fish Audio plugin brings [Fish Audio](https://fish.audio) speech generation,
 
 See [plugins/fish-audio/README.md](plugins/fish-audio/README.md) for what it does and what data it sends.
 
+## Fish Agent for Codex
+
+The separate **Fish Agent** plugin creates, configures, tests, publishes, and previews Fish Audio real-time voice agents. It includes 22 local MCP tools and setup/workflow skills. See [its guide](plugins/fish-agent/README.md) and [data-handling disclosure](plugins/fish-agent/DATA-HANDLING.md).
+
+Fish Agent is a release candidate for **local Codex desktop chats on macOS/Linux**, with Node.js 18+ and each user's own Fish API key. It is not included in the Claude marketplace or published in the public OpenAI plugin directory. Tests and voice calls can consume Fish API credit.
+
+```sh
+codex plugin marketplace add fishaudio/fish-audio-plugin
+codex plugin add fish-agent@fish-audio
+```
+
+After installation, fully restart Codex, select **Fish Agent** in a local chat, and ask it to help you connect. The setup skill points to the installed package's hidden terminal key prompt. Do not paste API keys into chat. If using a checkout, run `sh plugins/fish-agent/scripts/start-mcp.sh --setup` to configure the same private credential file.
+
 ## Install
 
 **Claude Code**
@@ -45,6 +58,7 @@ plugins/fish-audio/
   skills/                           shared by both
   assets/                           Codex / ChatGPT listing icons
 scripts/sync-docs-skills.sh         refresh fish-audio-sdk and fish-audio-api
+plugins/fish-agent/                Codex Voice Agents plugin, source, bundled runtime, tests
 ```
 
 `skills/fish-audio-sdk` and `skills/fish-audio-api` are mirrored from [fishaudio/docs](https://github.com/fishaudio/docs/tree/main/.mintlify/skills); edit them there. The `Sync docs skills` workflow checks daily and commits any change to main with a patch version bump; run `scripts/sync-docs-skills.sh` to sync by hand.
@@ -57,3 +71,5 @@ claude --plugin-dir plugins/fish-audio
 ```
 
 Bump `version` in both manifests on every release.
+
+For Fish Agent, run `npm ci && npm run release` from `plugins/fish-agent/`. This builds the runtime, runs isolated tests, validates metadata, packages a ZIP, and checks the extracted release. Commit the rebuilt `dist/` so marketplace installations do not require npm. See [launch readiness](plugins/fish-agent/release/LAUNCH.md) for public-directory requirements.

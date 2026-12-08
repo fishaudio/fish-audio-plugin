@@ -1,0 +1,41 @@
+name: Validate Fish Agent
+
+on:
+  pull_request:
+    paths:
+      - 'plugins/fish-agent/**'
+      - '.agents/plugins/marketplace.json'
+      - '.github/workflows/fish-agent.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/fish-agent/**'
+      - '.agents/plugins/marketplace.json'
+      - '.github/workflows/fish-agent.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: ['22', '24']
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: plugins/fish-agent
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: plugins/fish-agent/package-lock.json
+      - run: npm ci
+      - run: npm run release
+      - name: Ensure bundled runtime is current
+        run: git diff --exit-code -- dist

@@ -1,0 +1,23 @@
+// Curated API surface. No arbitrary URLs, outbound calls, purchases, or deletion.
+export const operations = [
+  ['list_agents', 'get', '/agents', 'List agents; also the read-only authentication check.'],
+  ['create_agent', 'post', '/agents', 'Create an unpublished agent. Read its body schema first.'],
+  ['get_agent', 'get', '/agents/{agent_id}', 'Read agent metadata.'],
+  ['get_draft', 'get', '/agents/{agent_id}/config', 'Read the draft and config_hash before editing or publishing.'],
+  ['update_draft', 'patch', '/agents/{agent_id}/config', 'Patch only the requested draft fields; does not publish. Read its body schema first.'],
+  ['publish_agent', 'post', '/agents/{agent_id}/publish', 'Publish the reviewed draft to live sessions. Requires expected_config_hash from get_draft. Use only when publishing is authorized.'],
+  ['list_versions', 'get', '/agents/{agent_id}/versions', 'List published versions; is_live identifies production.'],
+  ['get_version', 'get', '/agents/{agent_id}/versions/{version_number}', 'Read a published configuration snapshot.'],
+  ['list_tests', 'get', '/tests', 'List tests, optionally filtered by agent_id.'],
+  ['create_test', 'post', '/tests', 'Create a workspace test; agent_ids attaches it to agents. Read its body schema first.'],
+  ['get_test', 'get', '/tests/{test_id}', 'Read a test before running or editing it.'],
+  ['update_test', 'patch', '/tests/{test_id}', 'Update a test definition. Read its body schema first.'],
+  ['list_test_tools', 'get', '/agents/{agent_id}/test-tools', 'Discover tool IDs available for agent tests.'],
+  ['run_tests', 'post', '/agents/{agent_id}/tests/run', 'Start a billable test batch on the draft. Single-turn/tool tests can execute real webhooks; simulation defaults to mocks. Select one scope and an explicit repeat_count. Do not retry blindly.'],
+  ['get_test_batch', 'get', '/agents/{agent_id}/test-batches/{batch_id}', 'Poll a batch; query include_runs=false for compact progress.'],
+  ['list_test_runs', 'get', '/test-runs', 'List runs, filter by batch_id and status to inspect failures.'],
+  ['get_test_run', 'get', '/test-runs/{run_id}', 'Read verdicts, transcript, tool calls, and usage for one run.'],
+  ['list_sessions', 'get', '/sessions', 'List conversations and their status.'],
+  ['get_session', 'get', '/sessions/{session_id}', 'Read a conversation transcript and tool timeline.'],
+  ['list_llm_models', 'get', '/llm-models', 'Discover currently available agent language models.'],
+];
