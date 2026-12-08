@@ -37,5 +37,20 @@ jobs:
           cache-dependency-path: plugins/fish-agent/package-lock.json
       - run: npm ci
       - run: npm run release
+      - run: npm run test:hosted
       - name: Ensure bundled runtime is current
         run: git diff --exit-code -- dist
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build hosted service container
+        run: docker build -t fish-agent-hosted:test plugins/fish-agent
+      - name: Verify container requires explicit OAuth configuration
+        run: |
+          if docker run --rm fish-agent-hosted:test > startup.log 2>&1; then
+            cat startup.log
+            exit 1
+          fi
+          grep -q 'Missing FISH_AGENT_RESOURCE_URL' startup.log
