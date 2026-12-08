@@ -1,0 +1,32 @@
+{
+  "name": "fish-agent-codex",
+  "version": "0.2.0-rc.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "start": "node dist/server.cjs",
+    "preview": "node dist/preview.cjs",
+    "validate": "node scripts/validate.mjs",
+    "package": "node scripts/package.mjs",
+    "release": "npm run build && npm test && npm run validate && npm run package && npm run check-release",
+    "check-release": "node scripts/check-release.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fishaudio/fish-audio-plugin.git",
+    "directory": "plugins/fish-agent"
+  }
+}
