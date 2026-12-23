@@ -22,7 +22,7 @@ Generating speech, transcribing, and generating images, video, or Studio audio s
 
 ## Data
 
-The plugin sends the text, audio, and prompts you ask it to process to Fish Audio at `api.fish.audio`, under the account you signed in with. Voices you clone and Studio projects you create are saved to that account. Local files you upload for transcription, cloning, or script import go to temporary storage that is deleted after 7 days. Files you upload as inputs for image or video generation are kept in your workspace. See the [privacy policy](https://fish.audio/privacy/) and [terms of service](https://fish.audio/terms/).
+The plugin sends the text, audio, and prompts you ask it to process to Fish Audio at `api.fish.audio`, under the account you signed in with. Voices you clone and Studio projects you create are saved to that account. Local files you upload for transcription, cloning, or script import go to temporary storage that is deleted after 7 days. Files you use as inputs for image or video generation are kept in your workspace. See the [privacy policy](https://fish.audio/privacy/) and [terms of service](https://fish.audio/terms/).
 
 The connector signs in with OAuth, so the plugin never reads an API key or other credential from your machine on its own. The `fish-audio-sdk` and `fish-audio-api` skills write code for your project that reads a Fish Audio API key from the `FISH_API_KEY` environment variable and sends it only to `api.fish.audio`. That happens only when you run that code, or ask the agent to run it or one of the skills' `curl` examples.
 
