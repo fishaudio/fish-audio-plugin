@@ -51,7 +51,7 @@ Transcription, cloning and document import take public https URLs. A file that i
 - Ask whether the user owns the voice or has the speaker's permission. Set `confirm_voice_rights` to true only after they say yes.
 - Samples: one to five files of clean speech from one speaker, 10 to 60 seconds in total works best.
 - The response may report quality warnings or require speaker verification instead of creating the voice. Show the warnings and let the user choose between continuing (`proceed_despite_warnings` with the `preflight_id`) and new samples. For verification, the speaker records the exact prompt sentence, which you upload and pass to `verify_voice_clone`.
-- Ask whether the voice should be `private` (this workspace only) or `unlist` (anyone with the link, the default).
+- Ask whether the voice should be `private` or `unlist` (anyone with the link, the default).
 - Once it exists, offer a short test line in the new voice.
 
 ## Transcribe
