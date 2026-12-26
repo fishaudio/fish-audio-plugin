@@ -1,4 +1,4 @@
-# Fish Voice Agents
+# Fish Voice Agent
 
 Build a phone receptionist, refine its greeting, review changes to a draft and run attached conversation tests. Publish a tested version when you are ready for new callers to hear it.
 

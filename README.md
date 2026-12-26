@@ -8,9 +8,9 @@ The Fish Audio plugin brings [Fish Audio](https://fish.audio) speech generation,
 
 See [plugins/fish-audio/README.md](plugins/fish-audio/README.md) for what it does and what data it sends.
 
-## Fish Voice Agents (CLI)
+## Fish Voice Agent (CLI)
 
-[Fish Voice Agents](plugins/fish-voice-agents/) works in Claude Code and local Codex sessions with the Fish Audio CLI. It uses your local CLI sign-in and includes no MCP server. Install `fish-voice-agents@fish-audio` from the marketplaces below. For setup and examples, see the [plugin guide](plugins/fish-voice-agents/README.md).
+[Fish Voice Agent](plugins/fish-voice-agents/) works in Claude Code and local Codex sessions with the Fish Audio CLI. It uses your local CLI sign-in and includes no MCP server. Install `fish-voice-agents@fish-audio` from the marketplaces below. For setup and examples, see the [plugin guide](plugins/fish-voice-agents/README.md).
 
 ## Fish Agent for Codex
 
