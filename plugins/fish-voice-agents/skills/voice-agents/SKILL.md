@@ -3,7 +3,7 @@ name: voice-agents
 description: Create, inspect, edit, test or publish Fish Audio Voice Agents using the local fa CLI. Use for phone receptionist drafts, agent.json changes and conversation test results. Skip standalone speech synthesis and transcription.
 ---
 
-# Fish Voice Agents
+# Fish Voice Agent
 
 ## Connect and identify the target
 

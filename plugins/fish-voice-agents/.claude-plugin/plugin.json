@@ -1,6 +1,6 @@
 {
   "name": "fish-voice-agents",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create and edit Fish Audio voice agent drafts, review changes, run conversation tests and publish tested versions with the local Fish Audio CLI.",
   "author": {
     "name": "Fish Audio",
@@ -10,5 +10,5 @@
   "repository": "https://github.com/fishaudio/fish-audio-plugin",
   "license": "MIT",
   "homepage": "https://fish.audio/agents/",
-  "displayName": "Fish Voice Agents"
+  "displayName": "Fish Voice Agent"
 }

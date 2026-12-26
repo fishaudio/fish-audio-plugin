@@ -1,4 +1,4 @@
 interface:
-  display_name: "Fish Voice Agents"
+  display_name: "Fish Voice Agent"
   short_description: "Review and test Fish voice agent drafts"
   default_prompt: "Use $voice-agents to list my Fish voice agents without changing them."
