@@ -10,6 +10,11 @@
       "name": "fish-audio",
       "source": "./plugins/fish-audio",
       "description": "Generate lifelike speech, find and clone voices, transcribe audio, and produce audiobooks and podcasts with Fish Audio."
+    },
+    {
+      "name": "fish-voice-agents",
+      "source": "./plugins/fish-voice-agents",
+      "description": "Create and edit Fish Audio voice agent drafts, review changes, run conversation tests and publish tested versions with the local Fish Audio CLI."
     }
   ]
 }
