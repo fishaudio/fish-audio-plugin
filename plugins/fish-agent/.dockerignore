@@ -1,0 +1,9 @@
+*
+!package.json
+!package-lock.json
+!plugin.json
+!src/
+!src/**
+!hosted/
+!hosted/**
+hosted/.env*

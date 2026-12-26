@@ -14,7 +14,10 @@
     "validate": "node scripts/validate.mjs",
     "package": "node scripts/package.mjs",
     "release": "npm run build && npm test && npm run validate && npm run package && npm run check-release",
-    "check-release": "node scripts/check-release.mjs"
+    "check-release": "node scripts/check-release.mjs",
+    "start:hosted": "node hosted/main.mjs",
+    "test:hosted": "node --test hosted/test/*.test.mjs",
+    "package:hosted": "node scripts/package-hosted.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

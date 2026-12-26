@@ -10,6 +10,8 @@ See [plugins/fish-audio/README.md](plugins/fish-audio/README.md) for what it doe
 
 ## Fish Agent for Codex
 
+**Hosted ChatGPT version:** the [hosted service and deployment guide](plugins/fish-agent/hosted/README.md) covers the OAuth-based public-marketplace build. Code and packaging are available; production API/OAuth integration and deployment are pending. The installation below still uses the local desktop version.
+
 The separate **Fish Agent** plugin creates, configures, tests, publishes, and previews Fish Audio real-time voice agents. It includes 22 local MCP tools and setup/workflow skills. See [its guide](plugins/fish-agent/README.md) and [data-handling disclosure](plugins/fish-agent/DATA-HANDLING.md).
 
 Fish Agent is a release candidate for **local Codex desktop chats on macOS/Linux**, with Node.js 18+ and each user's own Fish API key. It is not included in the Claude marketplace or published in the public OpenAI plugin directory. Tests and voice calls can consume Fish API credit.
