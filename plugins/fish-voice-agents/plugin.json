@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fish-voice-agents",
+  "version": "1.0.0",
+  "description": "Create and edit Fish Audio voice agent drafts, review changes, run conversation tests and publish tested versions with the local Fish Audio CLI.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fish Voice Agents",
+        "shortDescription": "Review and test voice agents with the Fish CLI",
+        "longDescription": "Create and edit Fish Audio voice agent drafts, review changes, run conversation tests and publish tested versions with the local Fish Audio CLI. Requires a local terminal, the Fish Audio CLI and a Fish account. Tests can use API credits.",
+        "developerName": "Fish Audio",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://fish.audio/agents/",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "defaultPrompt": [
+          "List my Fish voice agents without making changes.",
+          "Create an unpublished draft for a cafe receptionist.",
+          "Show the changes to my local agent before pushing them."
+        ],
+        "privacyPolicyURL": "https://fish.audio/privacy/",
+        "termsOfServiceURL": "https://fish.audio/terms/",
+        "supportURL": "https://fish.audio/support/"
+      },
+      "requires_local_executor": true
+    }
+  },
+  "author": {
+    "name": "Fish Audio",
+    "url": "https://fish.audio",
+    "email": "support@fish.audio"
+  },
+  "repository": "https://github.com/fishaudio/fish-audio-plugin",
+  "license": "MIT",
+  "homepage": "https://fish.audio/agents/"
+}
