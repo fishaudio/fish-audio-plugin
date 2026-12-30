@@ -26,12 +26,12 @@ jobs:
           version=$(jq -r .version plugins/fish-audio/.claude-plugin/plugin.json)
           IFS=. read -r major minor patch <<< "$version"
           version="$major.$minor.$((patch + 1))"
-          for manifest in plugins/fish-audio/.claude-plugin/plugin.json plugins/fish-audio/.codex-plugin/plugin.json; do
+          for manifest in plugins/fish-audio/.claude-plugin/plugin.json plugins/fish-audio/.codex-plugin/plugin.json plugins/fish-audio/.cursor-plugin/plugin.json gemini-extension.json; do
             jq --indent 2 --arg v "$version" '.version = $v' "$manifest" > "$manifest.tmp"
             mv "$manifest.tmp" "$manifest"
           done
 
-          git add plugins/fish-audio
+          git add plugins/fish-audio gemini-extension.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Sync skills from fishaudio/docs, release $version"
           git push origin HEAD:main

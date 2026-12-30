@@ -1,0 +1,19 @@
+{
+  "name": "fish-audio",
+  "displayName": "Fish Audio",
+  "version": "0.1.25",
+  "description": "Generate lifelike speech, clone and design voices, transcribe audio, produce audiobooks and podcasts, generate images and video, and write code against the Fish Audio API.",
+  "author": {
+    "name": "Fish Audio"
+  },
+  "publisher": "Fish Audio",
+  "homepage": "https://docs.fish.audio/overview/mcp",
+  "repository": "https://github.com/fishaudio/fish-audio-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": ["fish audio", "text to speech", "tts", "voice cloning", "transcription", "audiobooks", "podcasts", "mcp"],
+  "category": "integrations",
+  "tags": ["fish-audio", "speech", "audio", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

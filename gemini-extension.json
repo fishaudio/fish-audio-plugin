@@ -1,0 +1,11 @@
+{
+  "name": "fish-audio",
+  "version": "0.1.25",
+  "description": "Official Fish Audio extension: generate speech, clone and design voices, transcribe audio, and produce audiobooks, images, and video.",
+  "mcpServers": {
+    "fish-audio": {
+      "url": "https://api.fish.audio/mcp",
+      "type": "http"
+    }
+  }
+}
