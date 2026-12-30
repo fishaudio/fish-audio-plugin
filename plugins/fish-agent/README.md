@@ -6,6 +6,8 @@ Create an agent from a brief, refine its prompt and voice, run conversation test
 
 **Release candidate:** prepared for distribution, not yet published in the public plugin directory. Publisher identity and directory eligibility must be finalized before launch.
 
+For the hosted ChatGPT marketplace version, see [hosted implementation and deployment](hosted/README.md). Its OAuth backend integration and live deployment are pending; the instructions below apply to the existing local desktop package.
+
 ## Requirements
 
 - Codex desktop with local plugin support, using a local chat.
