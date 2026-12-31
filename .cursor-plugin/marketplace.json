@@ -1,0 +1,16 @@
+{
+  "name": "fish-audio",
+  "owner": {
+    "name": "Fish Audio"
+  },
+  "metadata": {
+    "description": "Official Fish Audio plugins."
+  },
+  "plugins": [
+    {
+      "name": "fish-audio",
+      "source": "plugins/fish-audio",
+      "description": "Generate lifelike speech, clone and design voices, transcribe audio, and produce audiobooks and podcasts with Fish Audio."
+    }
+  ]
+}
