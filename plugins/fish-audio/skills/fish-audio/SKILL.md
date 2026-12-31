@@ -17,7 +17,7 @@ Most tools spend the user's Fish Audio credits.
 - Transcription costs 50 credits per second of audio on `pro`, 500 per minute on `flash`.
 - Images, video, and Story Studio generation and export each have an estimate, quote or `dry_run` step. Always run it first, show the user the number, and wait for their go-ahead.
 
-A few sentences of speech need no confirmation. For more than about a page of text, say roughly what it will cost before generating. When a job might not fit, or a tool reports an insufficient balance, call `get_credit_balance`; top-ups are at https://fish.audio/go-premium/.
+A few sentences of speech need no confirmation. For more than about a page of text, say roughly what it will cost before generating. When a job might not fit, or a tool reports an insufficient balance, call `get_credit_balance`; for more speech or transcription, top up API credit at https://fish.audio/app/developers/billing, and for voice design, more voice slots or anything else that needs a higher plan, upgrade at https://fish.audio/app/billing.
 
 ## Choose a voice
 
